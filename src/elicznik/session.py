@@ -14,6 +14,8 @@ def _handle_ban_and_auth(r:requests.Request, *args, **kwargs):
     if r.url == LOGIN_URL and 'Login lub has' in r.text:
         raise RuntimeError("invalid login or password")
 
+    r.raise_for_status()
+
 
 # Workaround for https://github.com/psf/requests/issues/4775
 class TLSAdapter(requests.adapters.HTTPAdapter):
